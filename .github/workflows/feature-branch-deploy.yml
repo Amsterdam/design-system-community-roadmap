@@ -18,9 +18,10 @@ jobs:
     steps:
       - name: Compute branch name
         id: branch
+        env:
+          RAW_BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
         run: |
-          RAW_BRANCH_NAME=${{ github.head_ref || github.ref_name }}
-          echo "name=$(echo $RAW_BRANCH_NAME | sed 's/[^/]*\///')" >> $GITHUB_OUTPUT
+          printf 'name=%s\n' "${RAW_BRANCH_NAME#*/}" >> "$GITHUB_OUTPUT"
 
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,7 +30,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: pnpm
@@ -93,12 +94,17 @@ jobs:
 
       - name: Wait for GitHub Pages to be deployed
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+          BRANCH_NAME: ${{ needs.build.outputs.branch-name }}
+          COMMIT_SHA: ${{ github.sha }}
         with:
           timeout_minutes: 10
           max_attempts: 40
           retry_wait_seconds: 15
           command: |
-            curl -sf https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/demo-${{ needs.build.outputs.branch-name }}/${{ github.sha }}.txt
+            curl -sf "https://${REPOSITORY_OWNER}.github.io/${REPOSITORY_NAME}/demo-${BRANCH_NAME}/${COMMIT_SHA}.txt"
 
       - name: Update deployment status
         uses: bobheadxi/deployments@648679e8e4915b27893bd7dbc35cb504dc915bc8 # v1.5.0
