@@ -13,8 +13,8 @@ jobs:
       APP_KEYS: "ci-app-key-1,ci-app-key-2"
       API_TOKEN_SALT: "ci-api-token-salt"
       ADMIN_JWT_SECRET: "ci-admin-jwt-secret"
-      NEXT_PUBLIC_STRAPI_URL: ${{ secrets.NEXT_PUBLIC_STRAPI_URL }}
-      STRAPI_API_TOKEN: ${{ secrets.STRAPI_API_TOKEN }}
+      NEXT_PUBLIC_STRAPI_URL: https://example.invalid
+      STRAPI_API_TOKEN: ci-placeholder
       TRANSFER_TOKEN_SALT: "ci-transfer-token-salt"
       JWT_SECRET: "ci-jwt-secret"
       ENCRYPTION_KEY: "ci-encryption-key"
