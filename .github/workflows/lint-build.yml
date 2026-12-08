@@ -52,6 +52,9 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
+      - name: Security dependency compatibility
+        run: pnpm run test:security
+
       - name: Build web
         run: pnpm --filter ./web run build
 

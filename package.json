@@ -15,6 +15,7 @@
     "lint:fix": "eslint . --fix && stylelint \"**/*.{css,scss}\" --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:security": "node --test cms/tests/security-overrides.test.mjs",
     "typecheck": "pnpm --filter ./ui --filter ./web --filter ./cms --filter ./storybook run typecheck",
     "prepare": "husky",
     "update:major": "npm-check-updates --upgrade --workspaces --cooldown 1 && pnpm install",
