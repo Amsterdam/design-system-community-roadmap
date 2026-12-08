@@ -12,7 +12,8 @@ const strapiRequire = createRequire(
   realpathSync(new URL('../node_modules/@strapi/strapi/package.json', import.meta.url)),
 )
 const coreRequire = createRequire(strapiRequire.resolve('@strapi/core/package.json'))
-const transferRequire = createRequire(coreRequire.resolve('@strapi/data-transfer/package.json'))
+const adminRequire = createRequire(strapiRequire.resolve('@strapi/admin/package.json'))
+const transferRequire = createRequire(strapiRequire.resolve('@strapi/data-transfer/package.json'))
 
 test('glob honors absolute exclusions when the project directory contains braces', async (t) => {
   const directory = await mkdtemp(join(tmpdir(), 'roadmap-glob-{7,8}-'))
@@ -49,7 +50,7 @@ for (const gzip of [false, true]) {
       const archive = join(directory, gzip ? 'backup.tar.gz' : 'backup.tar')
       await transferRequire('tar').c({ cwd: directory, file: archive, gzip }, ['metadata.json', 'entities'])
 
-      const provider = coreRequire('@strapi/data-transfer').file.providers.createLocalFileSourceProvider({
+      const provider = strapiRequire('@strapi/data-transfer').file.providers.createLocalFileSourceProvider({
         compression: { enabled: gzip },
         encryption: { enabled: false },
         file: { path: archive },
@@ -61,8 +62,10 @@ for (const gzip of [false, true]) {
   )
 }
 
-test('React Query can broadcast between Node channel instances', { timeout: 10000 }, async (t) => {
-  const queryRequire = createRequire(coreRequire.resolve('react-query/package.json'))
+// Covers only broadcast-channel's Node method. React Query uses the package solely in its
+// experimental browser broadcast client, which Strapi does not import.
+test("React Query's broadcast-channel delivers messages through its Node method", { timeout: 10000 }, async (t) => {
+  const queryRequire = createRequire(adminRequire.resolve('react-query/package.json'))
   const { BroadcastChannel } = queryRequire('broadcast-channel')
   const name = `roadmap-security-test-${randomUUID()}`
   const sender = new BroadcastChannel(name, { type: 'node' })

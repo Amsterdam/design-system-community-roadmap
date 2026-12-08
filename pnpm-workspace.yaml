@@ -25,6 +25,7 @@ overrides:
   "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
   "fast-uri@<3.1.8": "^3.1.8"
   "follow-redirects@<1.16.1": "^1.16.1"
+  # Forces consumers of glob 10 and 13 across majors. glob 14 applies root-relative ignore patterns that older majors skipped.
   "glob@>=9.0.0 <14.0.6": "^14.0.6"
   "hono@<4.13.11": "^4.13.11"
   "immutable@>=5.0.0-beta.1 <5.1.8": "^5.1.8"
@@ -32,6 +33,7 @@ overrides:
   "katex@<0.18.2": "^0.18.2"
   "linkify-it@<5.0.2": "^5.0.2"
   "markdown-it@<14.3.3": "^14.3.3"
+  # Forces consumers of minimatch 9 and 10 across majors, including typescript-eslint and the MDX lint toolchain.
   "minimatch@>=7.0.0 <11.0.8": "^11.0.10"
   "nanoid@>=3.0.0 <3.3.18": "^3.3.18"
   "nodemailer@<10.0.6": "^10.0.6"
