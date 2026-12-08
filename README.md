@@ -4,6 +4,9 @@ This is the graduation project for the Amsterdam Design System team at Gemeente 
 
 The Community Roadmap is a digital platform that helps software development teams stay informed about, and contribute to, the Amsterdam Design System. It provides transparency into what is being worked on, what is planned, and provides a way teams can share ideas and feedback.
 
+> [!NOTE]
+> This project is not actively maintained. It was built as a graduation project and is not yet used in production. Its dependencies have known security vulnerabilities that will not be fixed. Do not deploy it without updating them first.
+
 ## Stack
 
 The front-end is built with **Next.js** and the back-end is powered by **Strapi**. Shared UI components live in a separate package and are previewed with **Storybook**.
