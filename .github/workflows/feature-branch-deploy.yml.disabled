@@ -1,3 +1,5 @@
+# Disabled because GitHub Pages is turned off. Keep the non-YAML extension
+# to prevent deployment runs and retries until Pages is enabled again.
 name: Storybook Feature branch build and deploy
 
 on:
